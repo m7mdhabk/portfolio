@@ -74,7 +74,7 @@ export const ar: Content = {
 		notFoundBody: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
 	},
 	hero: {
-		greeting: 'مرحباً، أنا محمد رشدي',
+		greeting: 'مرحباً، أنا',
 		headline: 'محمد رشدي ',
 		headlineAccent: 'مطور ويب متكامل',
 		intro:

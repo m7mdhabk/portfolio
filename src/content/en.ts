@@ -77,11 +77,14 @@ export const en: Content = {
 		notFoundBody: 'The page you are looking for does not exist or has been moved.',
 	},
 	hero: {
-		greeting: "Hello, I'm Mohamed Roshdy",
-		headline: 'Mohamed Roshdy ',
-		headlineAccent: 'Full-Stack Developer',
+		greeting: 'مرحباً، أنا',
+
+		headline: 'محمد رشدي',
+
+		headlineAccent: 'مطور ويب متكامل',
+
 		intro:
-			"I'm Mohamed Roshdy , a Full-Stack Developer and Artificial Intelligence student at Horus University in Egypt. I build modern web applications with a focus on performance, usability, and security.",
+			'طالب ذكاء اصطناعي بجامعة حورس في مصر، مهتم بهندسة البرمجيات والأمن السيبراني. أطوّر تطبيقات ويب حديثة تجمع بين الأداء وسهولة الاستخدام والأمان.',
 		ctaWork: 'Explore My Work',
 		ctaCv: 'Download My CV',
 		facts: [
