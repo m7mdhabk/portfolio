@@ -1,14 +1,6 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# Mohamed Roshdy | Official Portfolio
 
 User-agent: *
 Allow: /
+
+Sitemap: https://www.mhmdroshdy.tech/sitemap.xml
