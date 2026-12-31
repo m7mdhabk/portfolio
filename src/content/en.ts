@@ -78,10 +78,10 @@ export const en: Content = {
 	},
 	hero: {
 		greeting: "Hello, I'm Mohamed Roshdy",
-		headline: 'Full-stack engineering,',
-		headlineAccent: 'with security in mind.',
+		headline: 'Mohamed Roshdy ',
+		headlineAccent: 'Full-Stack Developer',
 		intro:
-			"I build web applications across the interface, the server and the data behind them. I'm also studying cybersecurity, so I think about how an application could be misused while I'm still building it.",
+			"I'm Mohamed Roshdy , a Full-Stack Developer and Artificial Intelligence student at Horus University in Egypt. I build modern web applications with a focus on performance, usability, and security.",
 		ctaWork: 'Explore My Work',
 		ctaCv: 'Download My CV',
 		facts: [

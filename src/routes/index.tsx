@@ -21,11 +21,10 @@ const socialImage = `${siteUrl}/og-cover.png`;
 
 const siteName = 'Mohamed Roshdy';
 
-const title = 'Mohamed Roshdy | Full-Stack Developer in Egypt';
+const title = 'Mohamed Roshdy  | Full-Stack Developer in Egypt';
 
 const description =
-	"I'm Mohamed Roshdy, a full-stack developer and AI student in Egypt. Explore my web development skills, cybersecurity interests and freelance services.";
-
+	'Mohamed Roshdy  is a Full-Stack Developer and AI student at Horus University in Egypt. Explore his web development projects, skills and services.';
 // ==========================================
 // Homepage Route
 // ==========================================
