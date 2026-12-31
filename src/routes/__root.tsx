@@ -101,7 +101,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 				rel: 'stylesheet',
 				href: appCss,
 			},
-			{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+			// M7 Personal Brand Favicon
+			{
+				rel: 'icon',
+				href: '/favicon.png',
+				type: 'image/png',
+				sizes: '96x96',
+			},
+			{
+				rel: 'icon',
+				href: '/favicon.svg',
+				type: 'image/svg+xml',
+				sizes: 'any',
+			},
 			{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
 			{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
 			{
