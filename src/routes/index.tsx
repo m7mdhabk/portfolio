@@ -1,5 +1,3 @@
-import { createFileRoute } from '@tanstack/react-router';
-
 import {
 	About,
 	Approach,
@@ -10,6 +8,8 @@ import {
 	Services,
 	Skills,
 } from '@/components/site/sections';
+import { structuredData } from '@/lib/structured-data';
+import { createFileRoute } from '@tanstack/react-router';
 
 // ==========================================
 // SEO Configuration
@@ -148,6 +148,14 @@ export const Route = createFileRoute('/')({
 function Index() {
 	return (
 		<>
+			{/* SEO Structured Data */}
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+				}}
+			/>
+
 			<Hero />
 			<About />
 			<Skills />
