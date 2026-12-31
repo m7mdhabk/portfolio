@@ -84,6 +84,13 @@ export function Hero() {
           >
             {t.hero.intro}
           </p>
+          {t.contact.availability && (
+            <Link to={locale === "ar" ? "/ar" : "/"} hash="contact"
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 text-sm font-medium hover:border-primary">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-emerald-500" />
+              {t.contact.availability}
+            </Link>
+          )}
           <div
             className="rise mt-9 flex flex-wrap items-center gap-3"
             style={{ animationDelay: "240ms" }}
@@ -447,6 +454,24 @@ function Channel({
   );
 }
 
+function CopyEmail() {
+  const { t } = useSite();
+  const [state, setState] = useState<"copy" | "copied" | "copyError">("copy");
+  return (
+    <button type="button" className="rounded-md px-2 py-2 text-sm font-medium text-primary hover:underline"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(site.email);
+          setState("copied");
+        } catch {
+          setState("copyError");
+        }
+      }} onBlur={() => setState("copy")}>
+      <span aria-live="polite">{t.contact[state]}</span>
+    </button>
+  );
+}
+
 export function Contact() {
   const { t } = useSite();
   return (
@@ -480,6 +505,7 @@ export function Contact() {
               href={`mailto:${site.email}`}
               icon={<Mail className="size-4" />}
             />
+            <CopyEmail />
             <Channel
               name="LinkedIn"
               value={site.linkedin}

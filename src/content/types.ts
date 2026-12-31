@@ -114,6 +114,19 @@ export interface Content {
     availability: string | null;
     channels: string;
     email: string;
+    hire: string;
+    topic: string;
+    general: string;
+    freelance: string;
+    role: string;
+    internship: string;
+    budget: string;
+    budgetHint: string;
+    privacy: string;
+    limit: string;
+    copy: string;
+    copied: string;
+    copyError: string;
     form: {
       name: string;
       email: string;

@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 
-import { validateContact } from "@/lib/contact";
+import { CONTACT_LIMITS, topics, validateContact, type Topic } from "@/lib/contact";
 import type { ContactError, ContactField } from "@/lib/contact";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { useSite } from "@/lib/site-context";
@@ -19,25 +19,45 @@ export function ContactForm() {
   const { t, locale } = useSite();
   const f = t.contact.form;
   const [values, setValues] = useState(empty);
+  const [topic, setTopic] = useState<Topic>("general");
+  const [budget, setBudget] = useState("");
+  const request = useRef<string | null>(null);
   const [trap, setTrap] = useState("");
   const [errors, setErrors] = useState<Partial<Record<ContactField, ContactError>>>({});
   const send = useServerFn(sendContactMessage);
 
   const mutation = useMutation({
     mutationFn: async () => {
-      const result = await send({ data: { ...values, locale, trap } });
-      if (!result.ok) throw new Error("not stored");
-      return result;
+      request.current ??= crypto.randomUUID();
+      return send({ data: { ...values, locale, trap, topic,
+        budget: topic === "freelance" ? budget : "", requestId: request.current } });
     },
-    onSuccess: () => setValues(empty),
+    retry: false,
+    onSuccess: (result) => {
+      if (!result.ok) return;
+      request.current = null;
+      setValues(empty);
+      setTopic("general");
+      setBudget("");
+      setTrap("");
+    },
   });
+
+  function edited() {
+    request.current = null;
+    if (mutation.isSuccess || mutation.isError) mutation.reset();
+  }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (mutation.isPending) return;
     const found = validateContact(values);
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    const first = Object.keys(found)[0];
+    if (first) {
+      document.getElementById("contact-" + first)?.focus();
+      return;
+    }
     mutation.mutate();
   }
 
@@ -47,13 +67,16 @@ export function ContactForm() {
       id: `contact-${name}`,
       name,
       value: values[name],
+      maxLength: CONTACT_LIMITS[name],
+      required: true,
+      disabled: mutation.isPending,
       "aria-invalid": error ? true : undefined,
       "aria-describedby": error ? `contact-${name}-error` : undefined,
       className: fieldClass,
       onChange: (event: { target: { value: string } }) => {
         setValues((current) => ({ ...current, [name]: event.target.value }));
         if (error) setErrors((current) => ({ ...current, [name]: undefined }));
-        if (mutation.isSuccess || mutation.isError) mutation.reset();
+        edited();
       },
     };
   }
@@ -99,10 +122,32 @@ export function ContactForm() {
         </div>
       </div>
       <div>
+        <label htmlFor="contact-topic" className="label-mono mb-2 block text-muted-foreground">
+          {t.contact.topic}
+        </label>
+        <select id="contact-topic" className={fieldClass} value={topic} disabled={mutation.isPending}
+          onChange={(event) => { edited(); setTopic(event.target.value as Topic); }}>
+          {topics.map((key) => <option key={key} value={key}>{t.contact[key]}</option>)}
+        </select>
+      </div>
+      {topic === "freelance" && (
+        <div>
+          <label htmlFor="contact-budget" className="label-mono mb-2 block text-muted-foreground">
+            {t.contact.budget}
+          </label>
+          <input id="contact-budget" dir="auto" className={fieldClass} maxLength={80}
+            disabled={mutation.isPending} value={budget} placeholder={t.contact.budgetHint}
+            onChange={(event) => { edited(); setBudget(event.target.value); }} />
+        </div>
+      )}
+      <div>
         <label htmlFor="contact-message" className="label-mono mb-2 block text-muted-foreground">
           {f.message}
         </label>
-        <textarea rows={6} placeholder={f.messagePlaceholder} {...field("message")} />
+        <textarea dir="auto" rows={6} placeholder={f.messagePlaceholder} {...field("message")} />
+        <p dir="ltr" className="mt-1 text-end text-xs text-muted-foreground">
+          {values.message.length} / {CONTACT_LIMITS.message}
+        </p>
         {errorText("message")}
       </div>
       <div aria-hidden="true" className="absolute -start-[9999px] size-px overflow-hidden">
@@ -117,6 +162,7 @@ export function ContactForm() {
           />
         </label>
       </div>
+      <p className="text-sm leading-relaxed text-muted-foreground">{t.contact.privacy}</p>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
@@ -126,12 +172,13 @@ export function ContactForm() {
           {mutation.isPending ? f.sending : f.send}
         </button>
         <p role="status" aria-live="polite" className="text-sm">
-          {mutation.isSuccess && (
+          {mutation.data?.ok && (
             <span className="inline-flex items-center gap-2 text-primary">
               <Check className="size-4" />
               {f.success}
             </span>
           )}
+          {mutation.data?.limited && <span className="text-destructive">{t.contact.limit}</span>}
           {mutation.isError && <span className="text-destructive">{f.failure}</span>}
         </p>
       </div>

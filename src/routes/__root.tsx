@@ -82,16 +82,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 		meta: [
 			{ charSet: 'utf-8' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
-			{ title: 'Mohamed Roshdy — Full-Stack Engineer' },
+			{ title: 'Mohamed Roshdy — Full-Stack Developer' },
 			{
 				name: 'description',
-				content: 'Portfolio of Mohamed Roshdy, full-stack engineer and cybersecurity enthusiast.',
+				content: 'Portfolio of Mohamed Roshdy, full-stack developer and cybersecurity enthusiast.',
 			},
 			{ name: 'author', content: 'Mohamed Roshdy' },
-			{ property: 'og:title', content: 'Mohamed Roshdy — Full-Stack Engineer' },
+			{ property: 'og:title', content: 'Mohamed Roshdy — Full-Stack Developer' },
 			{
 				property: 'og:description',
-				content: 'Portfolio of Mohamed Roshdy, full-stack engineer and cybersecurity enthusiast.',
+				content: 'Portfolio of Mohamed Roshdy, full-stack developer and cybersecurity enthusiast.',
 			},
 			{ property: 'og:type', content: 'website' },
 			{ name: 'twitter:card', content: 'summary_large_image' },

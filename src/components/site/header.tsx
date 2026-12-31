@@ -96,11 +96,12 @@ export function Header() {
 									aria-current={active === id ? 'true' : undefined}
 									className={cn(
 										'block px-3 py-2 text-sm transition-colors',
+										id === 'contact' && 'rounded-md bg-primary font-semibold !text-primary-foreground hover:opacity-90',
 										active === id
 											? 'text-foreground'
 											: 'text-muted-foreground hover:text-foreground',
 									)}>
-									{t.nav[id]}
+									{id === 'contact' ? t.contact.hire : t.nav[id]}
 								</Link>
 							</li>
 						))}
@@ -167,12 +168,13 @@ export function Header() {
 									onClick={() => setOpen(false)}
 									className={cn(
 										'flex items-baseline gap-4 border-b border-border py-3.5 text-base last:border-b-0',
+									id === 'contact' && 'font-semibold !text-primary',
 										active === id ? 'text-primary' : 'text-foreground',
 									)}>
 									<span className="label-mono text-muted-foreground">
 										{String(i + 1).padStart(2, '0')}
 									</span>
-									{t.nav[id]}
+									{id === 'contact' ? t.contact.hire : t.nav[id]}
 								</Link>
 							</li>
 						))}

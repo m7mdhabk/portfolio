@@ -38,7 +38,7 @@ const projects: Project[] = projectSlugs.map((slug, i) => ({
 
 export const en: Content = {
 	name: 'Mohamed Roshdy',
-	title: 'Full-Stack Engineer | Cybersecurity Enthusiast',
+	title: 'Full-Stack Developer | Cybersecurity Enthusiast',
 	nav: {
 		about: 'About',
 		skills: 'Skills',
@@ -85,7 +85,7 @@ export const en: Content = {
 		ctaWork: 'Explore My Work',
 		ctaCv: 'Download My CV',
 		facts: [
-			{ label: 'Who', value: 'Full-Stack Engineer and Cybersecurity Enthusiast' },
+			{ label: 'Who', value: 'Full-Stack Developer and Cybersecurity Enthusiast' },
 			{ label: 'What', value: 'Web applications, from interface to database' },
 			{ label: 'Why', value: 'Careful work, clear communication, secure defaults' },
 		],
@@ -94,27 +94,19 @@ export const en: Content = {
 	},
 	about: {
 		title: 'About me',
-		quote: 'I like understanding how something is built, and then how it could break.',
+		quote: 'I started with a simple question: what happens after I click Send?',
 		blocks: [
 			{
-				heading: 'Background',
-				body: "I'm a full-stack engineer. My work covers both sides of a web application: what people see and use, and the server and data that make it work.",
+				heading: 'From UI to API',
+				body: 'I started with web design, then followed the data from the browser to the server and database. Today I use React and TypeScript for interfaces and Node.js to build APIs.',
 			},
 			{
-				heading: 'How I got here',
-				body: 'I came to software engineering by building things. Each project taught me something the previous one could not, and that is still how I learn best.',
+				heading: 'How I work',
+				body: 'I study artificial intelligence at Horus University in Egypt. My interest in cybersecurity shapes the questions I ask early on. Who can access this data? What should the server validate? What if a connection drops mid-request?',
 			},
 			{
-				heading: 'Modern web applications',
-				body: 'I enjoy building web applications that are fast, work on every screen size and are easy to use. I care about clear structure in the code as much as the result on screen.',
-			},
-			{
-				heading: 'Security',
-				body: "I'm interested in cybersecurity and secure development. I'm learning how web applications are attacked so that I can make better decisions about sign-in, input handling and data access while building.",
-			},
-			{
-				heading: 'Problem-solving and learning',
-				body: "I start by understanding the problem before choosing tools. When I don't know something, I say so, read, test and come back with an answer.",
+				heading: 'What’s next',
+				body: 'I’m going deeper into backend development and data engineering. I’d like to work with a team that reviews code together and cares about how people use the web in both Arabic and English.',
 			},
 		],
 	},
@@ -320,9 +312,22 @@ export const en: Content = {
 		title: "Let's work together",
 		intro: "Have a project, a role or a question? Send a message and I'll reply by email.",
 		availabilityLabel: 'Availability',
-		availability: 'Open to freelance projects, collaborations & new opportunities',
+		availability: "Available for freelance work and internships",
 		channels: 'Other ways to reach me',
 		email: 'Email',
+		hire: "Hire me",
+		topic: "What’s this about?",
+		general: "General question",
+		freelance: "Freelance work",
+		role: "Job opportunity",
+		internship: "Internship",
+		budget: "Estimated budget (optional)",
+		budgetHint: "e.g. USD 500 or flexible",
+		privacy: "I store your name, email and message to reply to your inquiry and receive a copy by email. Please leave out sensitive information.",
+		limit: "Message limit reached. Try again in ten minutes or email me directly.",
+		copy: "Copy email",
+		copied: "Copied",
+		copyError: "Copy the address manually",
 		form: {
 			name: 'Name',
 			email: 'Email',
@@ -332,7 +337,7 @@ export const en: Content = {
 			messagePlaceholder: 'What would you like to talk about?',
 			send: 'Send message',
 			sending: 'Sending…',
-			success: 'Thank you. Your message has been sent.',
+			success: "Message received. Thanks for getting in touch!",
 			failure: 'The message could not be sent. Please try again or use email.',
 			errors: {
 				required: 'This field is required.',
