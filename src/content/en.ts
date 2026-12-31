@@ -77,14 +77,11 @@ export const en: Content = {
 		notFoundBody: 'The page you are looking for does not exist or has been moved.',
 	},
 	hero: {
-		greeting: 'مرحباً، أنا',
-
-		headline: 'محمد رشدي',
-
-		headlineAccent: 'مطور ويب متكامل',
-
+		greeting: "Hello, I'm",
+		headline: 'Mohamed Roshdy',
+		headlineAccent: 'Full-Stack Developer',
 		intro:
-			'طالب ذكاء اصطناعي بجامعة حورس في مصر، مهتم بهندسة البرمجيات والأمن السيبراني. أطوّر تطبيقات ويب حديثة تجمع بين الأداء وسهولة الاستخدام والأمان.',
+			"I'm an Artificial Intelligence student at Horus University in Egypt. I build modern web applications with a focus on performance, usability, and security.",
 		ctaWork: 'Explore My Work',
 		ctaCv: 'Download My CV',
 		facts: [
