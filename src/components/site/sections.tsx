@@ -58,7 +58,7 @@ function Section({
 }
 
 export function Hero() {
-  const { t } = useSite();
+  const { t, locale } = useSite();
   return (
     <section className="relative overflow-hidden">
       <div
@@ -89,7 +89,7 @@ export function Hero() {
             style={{ animationDelay: "240ms" }}
           >
             <Link
-              to="/"
+              to={locale === 'ar' ? '/ar' : '/'}
               hash="projects"
               className="inline-flex h-12 items-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
             >

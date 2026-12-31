@@ -38,7 +38,7 @@ function useActiveSection(enabled: boolean): SectionId | null {
 export function Header() {
 	const { t, locale, setLocale, theme, toggleTheme } = useSite();
 	const pathname = useLocation({ select: (location) => location.pathname });
-	const onHome = pathname === '/';
+	const onHome = pathname === '/' || pathname === '/ar' || pathname === '/ar/';
 	const activeSection = useActiveSection(onHome);
 	const active: SectionId | null = onHome
 		? activeSection
@@ -75,7 +75,7 @@ export function Header() {
 			)}>
 			<div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
 				<Link
-					to="/"
+					to={locale === 'ar' ? '/ar' : '/'}
 					className="flex min-w-0 items-center gap-2.5 font-display text-sm font-semibold tracking-tight">
 					<BrandMark className="size-9 shrink-0 object-contain transition-transform duration-300 hover:scale-110 sm:size-10" />
 					<span className="truncate">{t.name}</span>
@@ -88,7 +88,7 @@ export function Header() {
 						{sectionIds.map((id) => (
 							<li key={id}>
 								<Link
-									to="/"
+									to={locale === 'ar' ? '/ar' : '/'}
 									hash={id}
 									ref={(el) => {
 										linkRefs.current[id] = el;
@@ -117,6 +117,15 @@ export function Header() {
 				</nav>
 
 				<div className="flex shrink-0 items-center gap-1">
+					{onHome ? (
+						<Link
+							to={locale === 'en' ? '/ar' : '/'}
+							hash={true}
+							lang={locale === 'en' ? 'ar' : 'en'}
+							className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+							{t.ui.switchLanguage}
+						</Link>
+					) : (
 					<button
 						type="button"
 						onClick={() => setLocale(locale === 'en' ? 'ar' : 'en')}
@@ -124,6 +133,7 @@ export function Header() {
 						className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
 						{t.ui.switchLanguage}
 					</button>
+					)}
 					<button
 						type="button"
 						onClick={toggleTheme}
@@ -152,7 +162,7 @@ export function Header() {
 						{sectionIds.map((id, i) => (
 							<li key={id}>
 								<Link
-									to="/"
+									to={locale === 'ar' ? '/ar' : '/'}
 									hash={id}
 									onClick={() => setOpen(false)}
 									className={cn(

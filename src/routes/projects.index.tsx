@@ -28,11 +28,11 @@ export const Route = createFileRoute('/projects/')({
 });
 
 function ProjectsPage() {
-	const { t } = useSite();
+	const { t, locale } = useSite();
 	return (
 		<div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
 			<Link
-				to="/"
+				to={locale === 'ar' ? '/ar' : '/'}
 				className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
 				<ArrowLeft className="size-4 rtl:-scale-x-100" />
 				{t.ui.backHome}

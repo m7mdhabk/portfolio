@@ -1,6 +1,6 @@
 import { Footer } from '@/components/site/footer';
 import { Header } from '@/components/site/header';
-import { SiteProvider, prePaintScript } from '@/lib/site-context';
+import { SiteProvider, prePaintScript, useHomeLocale } from '@/lib/site-context';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
 	HeadContent,
@@ -129,10 +129,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+	const lang = useHomeLocale() ?? "en";
 	return (
 		<html
-			lang="en"
-			dir="ltr"
+			lang={lang}
+			dir={lang === 'ar' ? 'rtl' : 'ltr'}
 			className="dark"
 			suppressHydrationWarning>
 			<head>

@@ -1,3 +1,4 @@
+import { useLocation } from '@tanstack/react-router';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -20,35 +21,40 @@ const SiteContext = createContext<SiteContextValue | null>(null);
 
 const dictionaries: Record<Locale, Content> = { en, ar };
 
-function applyLocale(locale: Locale) {
-  const root = document.documentElement;
-  root.lang = locale;
-  root.dir = locale === "ar" ? "rtl" : "ltr";
-  root.removeAttribute("data-locale-pending");
+export function useHomeLocale() {
+  const path = useLocation({ select: (location) => location.pathname });
+  if (path === '/ar' || path === '/ar/') return 'ar';
+  if (path === '/') return 'en';
+  return null;
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  // The server always renders English and dark; saved choices are applied after hydration.
-  const [locale, setLocaleState] = useState<Locale>("en");
-  const [theme, setTheme] = useState<Theme>("dark");
+  const homeLocale = useHomeLocale();
+  const [choice, setLocaleState] = useState<Locale>(homeLocale ?? 'en');
+  const locale = homeLocale ?? choice;
+  const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    let savedLocale: Locale = "en";
-    let savedTheme: Theme = "dark";
     try {
-      if (localStorage.getItem("locale") === "ar") savedLocale = "ar";
-      if (localStorage.getItem("theme") === "light") savedTheme = "light";
-    } catch {
-      // Storage can be blocked; the defaults stay.
-    }
-    setLocaleState(savedLocale);
-    setTheme(savedTheme);
-    applyLocale(savedLocale);
+      if (localStorage.getItem('theme') === 'light') setTheme('light');
+    } catch { /* Storage is optional. */ }
   }, []);
+
+  useEffect(() => {
+    if (homeLocale) setLocaleState(homeLocale);
+    try {
+      if (homeLocale) localStorage.setItem('locale', homeLocale);
+      else setLocaleState(localStorage.getItem('locale') === 'ar' ? 'ar' : 'en');
+    } catch { /* Keep the in-memory choice. */ }
+  }, [homeLocale]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+  }, [locale, homeLocale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
-    applyLocale(next);
     try {
       localStorage.setItem("locale", next);
     } catch {
@@ -83,5 +89,4 @@ export function useSite(): SiteContextValue {
   return value;
 }
 
-/** Runs before first paint so the saved theme and language do not flash. */
-export const prePaintScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem('theme')==='light')d.classList.remove('dark');if(localStorage.getItem('locale')==='ar'){d.lang='ar';d.dir='rtl';d.setAttribute('data-locale-pending','')}}catch(e){}})()`;
+export const prePaintScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch{}`;

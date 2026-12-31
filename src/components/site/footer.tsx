@@ -7,7 +7,7 @@ import { BrandMark } from './icons';
 import { SocialLinks } from './social';
 
 export function Footer() {
-	const { t } = useSite();
+	const { t, locale } = useSite();
 	return (
 		<footer className="border-t border-border bg-surface">
 			<div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_auto]">
@@ -26,7 +26,7 @@ export function Footer() {
 						{sectionIds.map((id) => (
 							<li key={id}>
 								<Link
-									to="/"
+									to={locale === 'ar' ? '/ar' : '/'}
 									hash={id}
 									className="text-muted-foreground transition-colors hover:text-foreground">
 									{t.nav[id]}

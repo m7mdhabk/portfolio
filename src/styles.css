@@ -141,10 +141,6 @@ html[lang="ar"] {
   --font-head: "IBM Plex Sans Arabic", "Sora", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Hide the page for the instant between first paint and the saved language being applied. */
-html[data-locale-pending] body {
-  visibility: hidden;
-}
 
 @layer base {
   * {
