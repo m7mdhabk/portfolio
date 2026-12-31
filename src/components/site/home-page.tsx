@@ -12,17 +12,19 @@ import { structuredData } from '@/lib/structured-data';
 import { useSite, type Locale } from '@/lib/site-context';
 
 const siteUrl = 'https://www.mhmdroshdy.tech';
-const socialImage = siteUrl + '/og-cover.png';
+const socialImage = siteUrl + '/og-cover.jpg';
 const siteName = 'Mohamed Roshdy';
 const copy = {
 	en: {
 		title: 'Mohamed Roshdy | Full-Stack Developer in Egypt',
-		description: 'Mohamed Roshdy is a Full-Stack Developer and AI student at Horus University in Egypt. Explore his web development projects, skills and services.',
+		description:
+			'Mohamed Roshdy is a Full-Stack Developer and AI student at Horus University in Egypt. Explore his web development projects, skills and services.',
 		imageAlt: 'Mohamed Roshdy — Full Stack Developer | M7',
 	},
 	ar: {
 		title: 'محمد رشدي | مطور مواقع وتطبيقات ويب في مصر',
-		description: 'أنا محمد رشدي، مطور ويب متكامل وطالب ذكاء اصطناعي بجامعة حورس في مصر. تعرّف على مهاراتي وخدماتي في تطوير المواقع وتطبيقات الويب وطرق التواصل معي.',
+		description:
+			'أنا محمد رشدي، مطور ويب متكامل وطالب ذكاء اصطناعي بجامعة حورس في مصر. تعرّف على مهاراتي وخدماتي في تطوير المواقع وتطبيقات الويب وطرق التواصل معي.',
 		imageAlt: 'محمد رشدي — مطور ويب متكامل | M7',
 	},
 };
@@ -31,7 +33,7 @@ export function homeHead(locale: Locale) {
 	const arabic = locale === 'ar';
 	const canonicalUrl = siteUrl + (arabic ? '/ar' : '/');
 	const { title, description, imageAlt } = copy[locale];
-	return ({
+	return {
 		meta: [
 			// Primary SEO
 			{ title },
@@ -91,7 +93,7 @@ export function homeHead(locale: Locale) {
 			},
 			{
 				property: 'og:image:type',
-				content: 'image/png',
+				content: 'image/jpeg',
 			},
 			{
 				property: 'og:image:width',
@@ -140,7 +142,7 @@ export function homeHead(locale: Locale) {
 				href: canonicalUrl,
 			},
 		],
-	});
+	};
 }
 
 export function HomePage() {
