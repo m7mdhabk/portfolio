@@ -15,7 +15,7 @@ import {
 // SEO Configuration
 // ==========================================
 
-const siteUrl = 'https://mhmdroshdy.tech';
+const siteUrl = 'https://www.mhmdroshdy.tech';
 
 const canonicalUrl = `${siteUrl}/`;
 
