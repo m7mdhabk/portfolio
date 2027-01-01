@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { site } from "@/content/site";
 import { useSite } from "@/lib/site-context";
-import { cn } from "@/lib/utils";
+import { clsx as cn } from "clsx";
 
 import { GithubIcon, LinkedinIcon } from "./icons";
 

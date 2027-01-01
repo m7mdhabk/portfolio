@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { SectionId } from '@/content/site';
 import { sectionIds } from '@/content/site';
 import { useSite } from '@/lib/site-context';
-import { cn } from '@/lib/utils';
+import { clsx as cn } from "clsx";
 
 import { BrandMark } from './icons';
 

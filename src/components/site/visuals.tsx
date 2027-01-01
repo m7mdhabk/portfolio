@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
-import { cn } from "@/lib/utils";
+import { clsx as cn } from "clsx";
 
 /** Fades content in the first time it scrolls into view. */
 export function Reveal({ children, className }: { children: ReactNode; className?: string }) {

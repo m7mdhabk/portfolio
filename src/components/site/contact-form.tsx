@@ -10,7 +10,7 @@ import { CONTACT_LIMITS, topics, validateContact, type Topic } from "@/lib/conta
 import type { ContactError, ContactField } from "@/lib/contact-fields";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { useSite } from "@/lib/site-context";
-import { cn } from "@/lib/utils";
+import { clsx as cn } from "clsx";
 
 const empty: Record<ContactField, string> = { name: "", email: "", message: "" };
 

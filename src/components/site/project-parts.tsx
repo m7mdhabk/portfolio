@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import type { Project } from "@/content/types";
 import { useSite } from "@/lib/site-context";
-import { cn } from "@/lib/utils";
+import { clsx as cn } from "clsx";
 
 import { GithubIcon } from "./icons";
 import { PlaceholderTag, ProjectPreview } from "./visuals";
