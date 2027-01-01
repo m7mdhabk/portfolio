@@ -7,7 +7,7 @@ import type { ReactNode, Ref } from "react";
 import { site, workKinds } from "@/content/site";
 import type { SectionId } from "@/content/site";
 import { useSite } from "@/lib/site-context";
-import { cn } from "@/lib/utils";
+import { clsx as cn } from "clsx";
 
 import { ContactForm } from "./contact-form";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./icons";

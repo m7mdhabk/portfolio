@@ -146,6 +146,7 @@ function RootShell({ children }: { children: ReactNode }) {
 						? '/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2'
 						: '/fonts/inter-latin-wght-normal.woff2'}
 				/>
+				<link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" />
 				<HeadContent />
 				<script dangerouslySetInnerHTML={{ __html: prePaintScript }} />
 			</head>
