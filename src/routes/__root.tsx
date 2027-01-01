@@ -15,7 +15,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { useEffect, type ReactNode } from 'react';
 import { reportLovableError } from '../lib/lovable-error-reporting';
-import appCss from '../styles.css?url';
+import '../styles.css';
 
 function NotFoundComponent() {
 	return (
@@ -97,10 +97,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 			{ name: 'twitter:card', content: 'summary_large_image' },
 		],
 		links: [
-			{
-				rel: 'stylesheet',
-				href: appCss,
-			},
 			// M7 Personal Brand Favicon
 			{
 				rel: 'icon',
