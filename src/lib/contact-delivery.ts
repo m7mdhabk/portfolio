@@ -12,13 +12,14 @@ export async function deliverContact(data: ContactInput, deps: Delivery) {
   if (data.trap) return received;
 
   const topic = data.topic ?? "general";
+  const service = topic === "freelance" && data.service ? " | " + data.service : "";
   const budget = topic === "freelance" && data.budget ? " | " + data.budget : "";
   const row: Row = {
     id: data.requestId ?? crypto.randomUUID(),
     email: data.email.toLowerCase(),
     name: data.name,
     locale: data.locale,
-    message: "[" + topic + budget + "]\n" + data.message,
+    message: "[" + topic + service + budget + "]\n" + data.message,
   };
 
   // Shared across Vercel instances. The count is a soft limit, not an atomic quota.

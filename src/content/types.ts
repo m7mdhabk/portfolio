@@ -1,3 +1,4 @@
+import type { ServiceId } from "./service-ids";
 import type { ProjectSlug, SectionId, TimelineKind } from "./site";
 
 export interface Project {
@@ -98,7 +99,10 @@ export interface Content {
     title: string;
     intro: string;
     valueLabel: string;
-    items: { title: string; body: string; value: string }[];
+    request: string;
+    field: string;
+    other: string;
+    items: { id: ServiceId; tech: string; title: string; body: string; value: string }[];
   };
   approach: {
     title: string;

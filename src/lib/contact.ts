@@ -1,3 +1,4 @@
+import { serviceIds } from "../content/service-ids";
 import { z } from "zod";
 
 export const CONTACT_LIMITS = { name: 100, email: 255, message: 2000 } as const;
@@ -9,6 +10,7 @@ export const contactSchema = z.object({
   name: z.string().trim().min(1).max(CONTACT_LIMITS.name),
   email: z.string().trim().email().max(CONTACT_LIMITS.email),
   message: z.string().trim().min(1).max(CONTACT_LIMITS.message),
+  service: z.enum(serviceIds).optional(),
   topic: z.enum(topics).optional(),
   budget: z.string().trim().max(80).optional(),
   requestId: z.string().uuid().optional(),

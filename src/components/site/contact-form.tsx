@@ -1,8 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
-import { useRef, useState } from "react";
-import type { FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import type { ServiceId } from "@/content/service-ids";
+import { useImperativeHandle, useRef, useState } from "react";
+import type { FormEvent, Ref } from "react";
 
 import { CONTACT_LIMITS, topics, validateContact, type Topic } from "@/lib/contact";
 import type { ContactError, ContactField } from "@/lib/contact";
@@ -15,11 +17,12 @@ const empty: Record<ContactField, string> = { name: "", email: "", message: "" }
 const fieldClass =
   "w-full rounded-md border border-input bg-background px-3.5 py-3 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors duration-200 hover:border-border-strong focus:border-primary focus:outline-hidden focus:ring-3 focus:ring-primary/20 aria-invalid:border-destructive";
 
-export function ContactForm() {
+export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) => void> }) {
   const { t, locale } = useSite();
   const f = t.contact.form;
   const [values, setValues] = useState(empty);
   const [topic, setTopic] = useState<Topic>("general");
+  const [service, setService] = useState<ServiceId | "">("");
   const [budget, setBudget] = useState("");
   const request = useRef<string | null>(null);
   const [trap, setTrap] = useState("");
@@ -30,6 +33,7 @@ export function ContactForm() {
     mutationFn: async () => {
       request.current ??= crypto.randomUUID();
       return send({ data: { ...values, locale, trap, topic,
+        service: topic === "freelance" && service ? service : undefined,
         budget: topic === "freelance" ? budget : "", requestId: request.current } });
     },
     retry: false,
@@ -38,6 +42,7 @@ export function ContactForm() {
       request.current = null;
       setValues(empty);
       setTopic("general");
+      setService("");
       setBudget("");
       setTrap("");
     },
@@ -47,6 +52,21 @@ export function ContactForm() {
     request.current = null;
     if (mutation.isSuccess || mutation.isError) mutation.reset();
   }
+
+  useImperativeHandle(requestRef, () => (id: ServiceId) => {
+    const section = document.getElementById("contact");
+    if (!mutation.isPending) {
+      edited();
+      setTopic("freelance");
+      setService(id);
+      requestAnimationFrame(() => {
+        document.getElementById("contact-service")?.focus({ preventScroll: true });
+        section?.scrollIntoView({ block: "start" });
+      });
+    } else {
+      section?.scrollIntoView({ block: "start" });
+    }
+  });
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -126,10 +146,24 @@ export function ContactForm() {
           {t.contact.topic}
         </label>
         <select id="contact-topic" className={fieldClass} value={topic} disabled={mutation.isPending}
-          onChange={(event) => { edited(); setTopic(event.target.value as Topic); }}>
+          onChange={(event) => { edited(); setTopic(event.target.value as Topic); setService(""); setBudget(""); }}>
           {topics.map((key) => <option key={key} value={key}>{t.contact[key]}</option>)}
         </select>
       </div>
+      {topic === "freelance" && (
+        <div>
+          <label htmlFor="contact-service" className="label-mono mb-2 block text-muted-foreground">
+            {t.services.field}
+          </label>
+          <select id="contact-service" className={fieldClass} value={service} disabled={mutation.isPending}
+            onChange={(event) => { edited(); setService(event.target.value as ServiceId | ""); }}>
+            <option value="">{t.services.other}</option>
+            {t.services.items.map((item) => (
+              <option key={item.id} value={item.id}>{item.title}</option>
+            ))}
+          </select>
+        </div>
+      )}
       {topic === "freelance" && (
         <div>
           <label htmlFor="contact-budget" className="label-mono mb-2 block text-muted-foreground">
@@ -162,7 +196,12 @@ export function ContactForm() {
           />
         </label>
       </div>
-      <p className="text-sm leading-relaxed text-muted-foreground">{t.contact.privacy}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">{t.contact.privacy}{" "}
+        <Link to={locale === "ar" ? "/ar/privacy" : "/privacy"} target="_blank" rel="noopener noreferrer"
+          className="text-primary underline underline-offset-4">
+          {locale === "ar" ? "الخصوصية (تبويب جديد)" : "Privacy (new tab)"}
+        </Link>
+      </p>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"

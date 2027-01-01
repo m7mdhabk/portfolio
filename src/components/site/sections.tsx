@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { ServiceId } from "@/content/service-ids";
+import type { ReactNode, Ref } from "react";
 
 import { site, workKinds } from "@/content/site";
 import type { SectionId } from "@/content/site";
@@ -292,30 +293,34 @@ export function Experience() {
   );
 }
 
-export function Services() {
+export function Services({ onRequest }: { onRequest: (id: ServiceId) => void }) {
   const { t } = useSite();
   return (
     <Section id="services" index={5} title={t.services.title} intro={t.services.intro}>
-      <ul className="border-b border-border">
+      <ul className="grid gap-5 md:grid-cols-2">
         {t.services.items.map((service, i) => (
-          <li key={service.title}>
-            <Reveal>
-              <div className="group grid gap-4 border-t border-border py-8 transition-colors duration-300 hover:border-primary lg:grid-cols-12 lg:gap-8">
-                <div className="flex items-baseline gap-5 lg:col-span-5">
-                  <span className="label-mono text-muted-foreground transition-colors duration-300 group-hover:text-primary">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-xl font-semibold sm:text-2xl">{service.title}</h3>
-                </div>
-                <p className="leading-relaxed text-muted-foreground lg:col-span-4">
-                  {service.body}
-                </p>
-                <div className="lg:col-span-3">
-                  <p className="label-mono text-primary">{t.services.valueLabel}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed">{service.value}</p>
-                </div>
+          <li key={service.id} className="group flex flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-primary/70 focus-within:border-primary sm:p-7">
+            <div className="flex items-baseline gap-4">
+              <span aria-hidden="true" className="label-mono text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-xl font-semibold tracking-tight">{service.title}</h3>
+            </div>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{service.body}</p>
+            <p className="mt-5 text-sm leading-relaxed">
+              <strong className="me-2 font-medium text-primary">{t.services.valueLabel}</strong>
+              {service.value}
+            </p>
+            <div className="mt-auto pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <bdi dir="ltr" className="text-xs text-muted-foreground">{service.tech}</bdi>
+                <button type="button" onClick={() => onRequest(service.id)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/10 px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary">
+                  {t.services.request}<span className="sr-only"> — {service.title}</span>
+                  <ArrowDown aria-hidden="true" className="size-4" />
+                </button>
               </div>
-            </Reveal>
+            </div>
           </li>
         ))}
       </ul>
@@ -472,13 +477,13 @@ function CopyEmail() {
   );
 }
 
-export function Contact() {
+export function Contact({ requestRef }: { requestRef: Ref<(id: ServiceId) => void> }) {
   const { t } = useSite();
   return (
     <Section id="contact" index={7} title={t.contact.title} intro={t.contact.intro}>
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7">
-          <ContactForm />
+          <ContactForm requestRef={requestRef} />
         </Reveal>
         <Reveal className="lg:col-span-5">
           <div className="rounded-lg border border-border bg-surface p-6">

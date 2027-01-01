@@ -8,6 +8,8 @@ import {
 	Services,
 	Skills,
 } from '@/components/site/sections';
+import { useRef } from 'react';
+import type { ServiceId } from '@/content/service-ids';
 import { structuredData } from '@/lib/structured-data';
 import { useSite, type Locale } from '@/lib/site-context';
 
@@ -147,6 +149,7 @@ export function homeHead(locale: Locale) {
 
 export function HomePage() {
 	const { locale } = useSite();
+	const request = useRef<((id: ServiceId) => void) | null>(null);
 	const data = structuredData(locale, copy[locale].title);
 	return (
 		<>
@@ -163,9 +166,9 @@ export function HomePage() {
 			<Skills />
 			<FeaturedProjects />
 			<Experience />
-			<Services />
+			<Services onRequest={(id) => request.current?.(id)} />
 			<Approach />
-			<Contact />
+			<Contact requestRef={request} />
 		</>
 	);
 }

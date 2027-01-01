@@ -42,7 +42,11 @@ export function Footer() {
 			</div>
 			<div className="border-t border-border">
 				<p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground sm:px-8">
-					© {new Date().getFullYear()} {t.name}. {t.footer.rights}
+					© {new Date().getFullYear()} {t.name}. {t.footer.rights}{' '}
+					<Link to={locale === 'ar' ? '/ar/privacy' : '/privacy'}
+						className="ms-2 inline-block py-2 underline underline-offset-4 hover:text-foreground">
+						{locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy policy'}
+					</Link>
 				</p>
 			</div>
 		</footer>

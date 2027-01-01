@@ -23,7 +23,8 @@ const dictionaries: Record<Locale, Content> = { en, ar };
 
 export function useHomeLocale() {
   const path = useLocation({ select: (location) => location.pathname });
-  if (path === '/ar' || path === '/ar/') return 'ar';
+  if (path === '/ar' || path === '/ar/' || path === '/ar/privacy' || path === '/ar/privacy/') return 'ar';
+  if (path === '/privacy' || path === '/privacy/') return 'en';
   if (path === '/') return 'en';
   return null;
 }

@@ -38,6 +38,7 @@ function useActiveSection(enabled: boolean): SectionId | null {
 export function Header() {
 	const { t, locale, setLocale, theme, toggleTheme } = useSite();
 	const pathname = useLocation({ select: (location) => location.pathname });
+	const onPrivacy = pathname.replace(/\/$/, '') === '/privacy' || pathname.replace(/\/$/, '') === '/ar/privacy';
 	const onHome = pathname === '/' || pathname === '/ar' || pathname === '/ar/';
 	const activeSection = useActiveSection(onHome);
 	const active: SectionId | null = onHome
@@ -118,9 +119,9 @@ export function Header() {
 				</nav>
 
 				<div className="flex shrink-0 items-center gap-1">
-					{onHome ? (
+					{onHome || onPrivacy ? (
 						<Link
-							to={locale === 'en' ? '/ar' : '/'}
+							to={onPrivacy ? (locale === 'en' ? '/ar/privacy' : '/privacy') : (locale === 'en' ? '/ar' : '/')}
 							hash={true}
 							lang={locale === 'en' ? 'ar' : 'en'}
 							className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">

@@ -1,11 +1,11 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * Keep every @import in this top block. Never @import a remote URL: fonts load through a
- * <link> in src/routes/__root.tsx and are named in the --font-* tokens below.
+ * Local WOFF2 fonts are bundled through the CSS entry.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./m7-fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 

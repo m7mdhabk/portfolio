@@ -44,4 +44,18 @@
       href="https://www.mhmdroshdy.tech/" />
   </url>
 
+  <url>
+    <loc>https://www.mhmdroshdy.tech/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mhmdroshdy.tech/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mhmdroshdy.tech/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mhmdroshdy.tech/privacy" />
+  </url>
+
+  <url>
+    <loc>https://www.mhmdroshdy.tech/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mhmdroshdy.tech/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mhmdroshdy.tech/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mhmdroshdy.tech/privacy" />
+  </url>
+
 </urlset>

@@ -24,13 +24,13 @@ describe("contact delivery", () => {
     await deliverContact(data, f.deps);
     expect(f.saved.length).toBe(1);
     expect(f.count()).toBe(1);
-    expect(f.saved[0].message).toBe("[freelance | EGP 5000]\nمرحباً");
-    expect(f.saved[0].email).toBe("sara@example.com");
+    expect(f.saved[0]?.message).toBe("[freelance | EGP 5000]\nمرحباً");
+    expect(f.saved[0]?.email).toBe("sara@example.com");
   });
   it("drops a hidden budget for job requests", async () => {
     const f = fixture();
     await deliverContact({ ...data, topic: "role" }, f.deps);
-    expect(f.saved[0].message).toBe("[role]\nمرحباً");
+    expect(f.saved[0]?.message).toBe("[role]\nمرحباً");
   });
   it("ignores the trap before any database call", async () => {
     const f = fixture();
@@ -64,5 +64,29 @@ describe("contact delivery", () => {
     try { await deliverContact(data, f.deps); } catch { failed = true; }
     expect(failed).toBe(true);
     expect(f.count()).toBe(0);
+  });
+});
+
+describe("service selection", () => {
+  it("keeps a service in the saved message and notification", async () => {
+    const f = fixture();
+    let notice = "";
+    f.deps.notify = async (row) => { notice = row.message; };
+    await deliverContact({ ...data, service: "landing" }, f.deps);
+    expect(notice).toBe("[freelance | landing | EGP 5000]\nمرحباً");
+    expect(f.saved[0]?.message).toBe(notice);
+  });
+
+  it("treats different services as different requests", async () => {
+    const f = fixture();
+    await deliverContact({ ...data, service: "frontend" }, f.deps);
+    await deliverContact({ ...data, service: "maintenance" }, f.deps);
+    expect(f.count()).toBe(2);
+  });
+
+  it("ignores stale service and budget fields for an internship", async () => {
+    const f = fixture();
+    await deliverContact({ ...data, service: "landing", topic: "internship" }, f.deps);
+    expect(f.saved[0]?.message).toBe("[internship]\nمرحباً");
   });
 });
