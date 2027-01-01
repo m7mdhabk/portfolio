@@ -23,7 +23,7 @@ export const sendContactMessage = createServerFn({ method: "POST" })
       },
       async notify(row) {
         const { notifyContact } = await import("./contact-mail.server");
-        await notifyContact(row);
+        await notifyContact(row.id, data);
       },
     });
   });
