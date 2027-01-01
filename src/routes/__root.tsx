@@ -140,6 +140,16 @@ function RootShell({ children }: { children: ReactNode }) {
 						? '/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2'
 						: '/fonts/sora-latin-wght-normal.woff2'}
 				/>
+				<link
+					rel="preload"
+					media="(max-width: 47.999rem)"
+					as="font"
+					type="font/woff2"
+					crossOrigin="anonymous"
+					href={lang === 'ar'
+						? '/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2'
+						: '/fonts/inter-latin-wght-normal.woff2'}
+				/>
 				<HeadContent />
 				<script dangerouslySetInnerHTML={{ __html: prePaintScript }} />
 			</head>
