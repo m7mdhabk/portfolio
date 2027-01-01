@@ -1,5 +1,3 @@
-import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { ServiceId } from "@/content/service-ids";
@@ -8,7 +6,6 @@ import type { FormEvent, Ref } from "react";
 
 import { CONTACT_LIMITS, topics, validateContact, type Topic } from "@/lib/contact-fields";
 import type { ContactError, ContactField } from "@/lib/contact-fields";
-import { sendContactMessage } from "@/lib/contact.functions";
 import { useSite } from "@/lib/site-context";
 import { clsx as cn } from "clsx";
 
@@ -27,35 +24,18 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
   const request = useRef<string | null>(null);
   const [trap, setTrap] = useState("");
   const [errors, setErrors] = useState<Partial<Record<ContactField, ContactError>>>({});
-  const send = useServerFn(sendContactMessage);
-
-  const mutation = useMutation({
-    mutationFn: async () => {
-      request.current ??= crypto.randomUUID();
-      return send({ data: { ...values, locale, trap, topic,
-        service: topic === "freelance" && service ? service : undefined,
-        budget: topic === "freelance" ? budget : "", requestId: request.current } });
-    },
-    retry: false,
-    onSuccess: (result) => {
-      if (!result.ok) return;
-      request.current = null;
-      setValues(empty);
-      setTopic("general");
-      setService("");
-      setBudget("");
-      setTrap("");
-    },
-  });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "limited" | "failed">("idle");
+  const pending = status === "sending";
+  const inFlight = useRef(false);
 
   function edited() {
     request.current = null;
-    if (mutation.isSuccess || mutation.isError) mutation.reset();
+    setStatus("idle");
   }
 
   useImperativeHandle(requestRef, () => (id: ServiceId) => {
     const section = document.getElementById("contact");
-    if (!mutation.isPending) {
+    if (!pending) {
       edited();
       setTopic("freelance");
       setService(id);
@@ -68,9 +48,9 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
     }
   });
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (mutation.isPending) return;
+    if (inFlight.current) return;
     const found = validateContact(values);
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -78,7 +58,31 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
       document.getElementById("contact-" + first)?.focus();
       return;
     }
-    mutation.mutate();
+    inFlight.current = true;
+    setStatus("sending");
+    try {
+      // Keep the same id on retry if the response was lost after saving.
+      request.current ??= crypto.randomUUID();
+      const { sendContactMessage } = await import("@/lib/contact.functions");
+      const result = await sendContactMessage({ data: { ...values, locale, trap, topic,
+        service: topic === "freelance" && service ? service : undefined,
+        budget: topic === "freelance" ? budget : "", requestId: request.current } });
+      if (!result.ok) {
+        setStatus(result.limited ? "limited" : "failed");
+        return;
+      }
+      request.current = null;
+      setValues(empty);
+      setTopic("general");
+      setService("");
+      setBudget("");
+      setTrap("");
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    } finally {
+      inFlight.current = false;
+    }
   }
 
   function field(name: ContactField) {
@@ -89,7 +93,7 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
       value: values[name],
       maxLength: CONTACT_LIMITS[name],
       required: true,
-      disabled: mutation.isPending,
+      disabled: pending,
       "aria-invalid": error ? true : undefined,
       "aria-describedby": error ? `contact-${name}-error` : undefined,
       className: fieldClass,
@@ -145,7 +149,7 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
         <label htmlFor="contact-topic" className="label-mono mb-2 block text-muted-foreground">
           {t.contact.topic}
         </label>
-        <select id="contact-topic" className={fieldClass} value={topic} disabled={mutation.isPending}
+        <select id="contact-topic" className={fieldClass} value={topic} disabled={pending}
           onChange={(event) => { edited(); setTopic(event.target.value as Topic); setService(""); setBudget(""); }}>
           {topics.map((key) => <option key={key} value={key}>{t.contact[key]}</option>)}
         </select>
@@ -155,7 +159,7 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
           <label htmlFor="contact-service" className="label-mono mb-2 block text-muted-foreground">
             {t.services.field}
           </label>
-          <select id="contact-service" className={fieldClass} value={service} disabled={mutation.isPending}
+          <select id="contact-service" className={fieldClass} value={service} disabled={pending}
             onChange={(event) => { edited(); setService(event.target.value as ServiceId | ""); }}>
             <option value="">{t.services.other}</option>
             {t.services.items.map((item) => (
@@ -170,7 +174,7 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
             {t.contact.budget}
           </label>
           <input id="contact-budget" dir="auto" className={fieldClass} maxLength={80}
-            disabled={mutation.isPending} value={budget} placeholder={t.contact.budgetHint}
+            disabled={pending} value={budget} placeholder={t.contact.budgetHint}
             onChange={(event) => { edited(); setBudget(event.target.value); }} />
         </div>
       )}
@@ -205,20 +209,20 @@ export function ContactForm({ requestRef }: { requestRef?: Ref<(id: ServiceId) =
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={mutation.isPending}
+          disabled={pending}
           className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {mutation.isPending ? f.sending : f.send}
+          {pending ? f.sending : f.send}
         </button>
         <p role="status" aria-live="polite" className="text-sm">
-          {mutation.data?.ok && (
+          {status === "sent" && (
             <span className="inline-flex items-center gap-2 text-primary">
               <Check className="size-4" />
               {f.success}
             </span>
           )}
-          {mutation.data?.limited && <span className="text-destructive">{t.contact.limit}</span>}
-          {mutation.isError && <span className="text-destructive">{f.failure}</span>}
+          {status === "limited" && <span className="text-destructive">{t.contact.limit}</span>}
+          {status === "failed" && <span className="text-destructive">{f.failure}</span>}
         </p>
       </div>
     </form>
