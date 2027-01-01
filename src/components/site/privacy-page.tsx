@@ -1,18 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import { site } from '@/content/site';
-import { useSite, type Locale } from '@/lib/site-context';
-
-const urls = {
-  en: 'https://www.mhmdroshdy.tech/privacy',
-  ar: 'https://www.mhmdroshdy.tech/ar/privacy',
-};
+import { useSite } from '@/lib/site-context';
 
 const copy = {
   en: {
     back: 'Back to home',
     heading: 'Privacy policy',
-    title: 'Privacy policy | Mohamed Roshdy',
-    description: 'How Mohamed Roshdy handles your contact details, site preferences and performance data on this portfolio.',
     intro: 'I’m Mohamed Roshdy. Here’s what happens when you visit my portfolio or send me a message.',
     sections: [
       ['When you contact me', 'I use your name, email address, language, inquiry type and message to respond to you. If you include a service or budget, I receive that too. Please leave out passwords, payment details and other sensitive information.'],
@@ -27,8 +20,6 @@ const copy = {
   ar: {
     back: 'العودة للرئيسية',
     heading: 'سياسة الخصوصية',
-    title: 'سياسة الخصوصية | محمد رشدي',
-    description: 'كيف يتعامل محمد رشدي مع بيانات التواصل وتفضيلات اللغة والمظهر وقياسات أداء الموقع.',
     intro: 'أنا محمد رشدي. هنا أوضّح كيف أتعامل مع بياناتك عند زيارة الموقع أو إرسال رسالة.',
     sections: [
       ['عند التواصل معي', 'أستخدم اسمك وبريدك الإلكتروني واللغة ونوع الطلب ونص الرسالة للرد عليك. إذا حدّدت خدمة أو كتبت ميزانية، تصلني هذه التفاصيل أيضاً. لا ترسل كلمات مرور أو بيانات دفع أو معلومات حساسة.'],
@@ -41,29 +32,6 @@ const copy = {
     instructions: 'للاستفسار عن رسالة أو تصحيحها أو طلب حذفها، راسلني من نفس البريد المستخدم واذكر التاريخ التقريبي للإرسال.',
   },
 };
-
-export function privacyHead(locale: Locale) {
-  const { title, description } = copy[locale];
-  return {
-    meta: [
-      { title },
-      { name: 'description', content: description },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:title', content: title },
-      { property: 'og:description', content: description },
-      { property: 'og:url', content: urls[locale] },
-      { property: 'og:locale', content: locale === 'ar' ? 'ar_EG' : 'en_US' },
-      { property: 'og:image', content: 'https://www.mhmdroshdy.tech/og-cover.jpg' },
-      { name: 'twitter:card', content: 'summary_large_image' },
-    ],
-    links: [
-      { rel: 'canonical', href: urls[locale] },
-      { rel: 'alternate', hrefLang: 'ar', href: urls.ar },
-      { rel: 'alternate', hrefLang: 'en', href: urls.en },
-      { rel: 'alternate', hrefLang: 'x-default', href: urls.en },
-    ],
-  };
-}
 
 export function PrivacyPage() {
   const { locale } = useSite();

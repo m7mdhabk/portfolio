@@ -137,7 +137,6 @@ function RootShell({ children }: { children: ReactNode }) {
 				/>
 				<link
 					rel="preload"
-					media="(max-width: 47.999rem)"
 					as="font"
 					type="font/woff2"
 					crossOrigin="anonymous"
