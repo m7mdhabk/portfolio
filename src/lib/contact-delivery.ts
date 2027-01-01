@@ -25,9 +25,13 @@ export async function deliverContact(data: ContactInput, deps: Delivery) {
   // Shared across Vercel instances. The count is a soft limit, not an atomic quota.
   const recent = await deps.recent(row.email, new Date(Date.now() - 600_000).toISOString());
   if (recent.some((item) => item.message === row.message && item.name === row.name)) {
+    console.info("Contact duplicate suppressed", topic, row.id);
     return received;
   }
-  if (recent.length >= 3) return { ok: false, limited: true } as const;
+  if (recent.length >= 3) {
+    console.info("Contact rate limited", topic, row.id);
+    return { ok: false, limited: true } as const;
+  }
   if ((await deps.save(row)) === "duplicate") return received;
   try {
     await deps.notify(row);

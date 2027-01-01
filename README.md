@@ -48,7 +48,7 @@ The contact form validates submissions on the server, checks for repeated reques
 | --- | --- |
 | Application | React, TypeScript, TanStack Start, TanStack Router |
 | Styling | Tailwind CSS, self-hosted WOFF2 fonts |
-| Contact | Supabase, Lovable Email |
+| Contact | Supabase, Resend |
 | Development | Vite, Vitest, ESLint |
 | Hosting and monitoring | Vercel, Web Analytics, Speed Insights |
 
@@ -65,7 +65,7 @@ npm run dev
 
 Open the local URL printed by Vite. Check both `/` and `/ar` when changing shared components.
 
-For end-to-end contact testing, configure a development Supabase project with the `contact_messages` table and the credentials used by the [server client](./src/integrations/supabase/client.server.ts). Email notifications use `LOVABLE_API_KEY`. Keep private keys in the server environment and out of version control.
+For end-to-end contact testing, configure a development Supabase project with the `contact_messages` table and the credentials used by the [server client](./src/integrations/supabase/client.server.ts). Email notifications use `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (verified sender), and `CONTACT_TO_EMAIL` (your inbox). Keep private keys in the server environment and out of version control.
 
 ### Quality checks
 
