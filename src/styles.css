@@ -234,7 +234,7 @@ html[lang="ar"] {
 
 @keyframes trace {
   to {
-    stroke-dashoffset: -1400;
+    opacity: 0.5;
   }
 }
 
@@ -264,7 +264,7 @@ html[lang="ar"] {
     animation: float-layer 7s ease-in-out infinite;
   }
   .trace {
-    animation: trace 14s linear infinite;
+    animation: trace 3.5s ease-in-out infinite alternate;
   }
 }
 
