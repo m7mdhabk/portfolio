@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { notifyOwner } from "@lovable.dev/email-js";
 import { contactSchema } from "./contact";
 import { deliverContact } from "./contact-delivery";
 
@@ -23,14 +22,8 @@ export const sendContactMessage = createServerFn({ method: "POST" })
         return "saved" as const;
       },
       async notify(row) {
-        await notifyOwner(
-          {
-            subject: "Portfolio contact: " + (data.topic ?? "general"),
-            text: `Name: ${row.name}\nEmail: ${row.email}\n\n${row.message}`,
-            replyTo: row.email,
-          },
-          { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: "contact-" + row.id },
-        );
+        const { notifyContact } = await import("./contact-mail.server");
+        await notifyContact(row);
       },
     });
   });

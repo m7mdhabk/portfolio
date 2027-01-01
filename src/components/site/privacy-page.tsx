@@ -16,7 +16,7 @@ const copy = {
     intro: 'I’m Mohamed Roshdy. Here’s what happens when you visit my portfolio or send me a message.',
     sections: [
       ['When you contact me', 'I use your name, email address, language, inquiry type and message to respond to you. If you include a service or budget, I receive that too. Please leave out passwords, payment details and other sensitive information.'],
-      ['Where messages go', 'The form saves your inquiry in Supabase and sends an email notification through Lovable. I check recent submissions to reduce duplicates and spam. A confirmation on the site means your message was recorded, even if the notification is delayed.'],
+      ['Where messages go', 'The form saves your inquiry in Supabase and sends an email notification through Resend. I check recent submissions to reduce duplicates and spam. A confirmation on the site means your message was recorded, even if the notification is delayed.'],
       ['How long messages stay', 'The contact form does not automatically delete messages. A record may remain in the database and in my inbox until removed manually. You can ask me to review or delete your message by email.'],
       ['Site traffic and performance', 'Vercel hosts this site. I use Vercel Web Analytics to understand which pages people visit and Speed Insights to measure loading and responsiveness. These tools can process the page URL and technical details such as the browser and device type.'],
       ['Your browser and other sites', 'Your browser stores language and theme preferences locally. You can remove them by clearing site data. Loading fonts connects your browser to Google Fonts. External sites you open, including LinkedIn and GitHub, have their own privacy policies.'],
@@ -32,7 +32,7 @@ const copy = {
     intro: 'أنا محمد رشدي. هنا أوضّح كيف أتعامل مع بياناتك عند زيارة الموقع أو إرسال رسالة.',
     sections: [
       ['عند التواصل معي', 'أستخدم اسمك وبريدك الإلكتروني واللغة ونوع الطلب ونص الرسالة للرد عليك. إذا حدّدت خدمة أو كتبت ميزانية، تصلني هذه التفاصيل أيضاً. لا ترسل كلمات مرور أو بيانات دفع أو معلومات حساسة.'],
-      ['أين تذهب رسالتك؟', 'يحفظ النموذج رسالتك في قاعدة بيانات Supabase ويرسل لي إشعاراً بالبريد عبر Lovable. أراجع الطلبات الأخيرة آلياً للحد من التكرار والرسائل المزعجة. تأكيد الاستلام يعني أن الرسالة حُفظت حتى لو تأخر الإشعار.'],
+      ['أين تذهب رسالتك؟', 'يحفظ النموذج رسالتك في قاعدة بيانات Supabase ويرسل لي إشعاراً بالبريد عبر Resend. أراجع الطلبات الأخيرة آلياً للحد من التكرار والرسائل المزعجة. تأكيد الاستلام يعني أن الرسالة حُفظت حتى لو تأخر الإشعار.'],
       ['مدة الاحتفاظ', 'لا يحذف النموذج الرسائل تلقائياً. قد تبقى نسخة في قاعدة البيانات وأخرى في بريدي حتى الحذف يدوياً. تقدر تطلب مني مراجعة رسالتك أو حذفها عبر البريد.'],
       ['الزيارات وأداء الموقع', 'تستضيف Vercel الموقع. أستخدم Vercel Web Analytics لمعرفة الصفحات التي يزورها الناس، وSpeed Insights لقياس سرعة التحميل والاستجابة. قد تعالج هذه الأدوات رابط الصفحة وبيانات تقنية مثل نوع الجهاز والمتصفح.'],
       ['المتصفح والمواقع الأخرى', 'يخزّن متصفحك تفضيلات اللغة والمظهر محلياً، ويمكنك حذفها بمسح بيانات الموقع. يتصل المتصفح بخدمة Google Fonts لتحميل الخطوط. تسري سياسات المواقع الخارجية مثل LinkedIn وGitHub عند فتح روابطها.'],
