@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 
 import { sectionIds } from '@/content/site';
@@ -5,6 +6,17 @@ import { useSite } from '@/lib/site-context';
 
 import { BrandMark } from './icons';
 import { SocialLinks } from './social';
+
+const launchYear = 2026;
+
+function CopyrightYears() {
+	// Keep the server and first client render identical, even across New Year.
+	const [year, setYear] = useState(launchYear);
+	useEffect(() => {
+		setYear(new Date().getUTCFullYear());
+	}, []);
+	return year > launchYear ? `${launchYear}–${year}` : String(launchYear);
+}
 
 export function Footer() {
 	const { t, locale } = useSite();
@@ -42,7 +54,7 @@ export function Footer() {
 			</div>
 			<div className="border-t border-border">
 				<p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground sm:px-8">
-					© {new Date().getFullYear()} {t.name}. {t.footer.rights}{' '}
+					© <CopyrightYears /> {t.name}. {t.footer.rights}{' '}
 					<Link to={locale === 'ar' ? '/ar/privacy' : '/privacy'}
 						className="ms-2 inline-block py-2 underline underline-offset-4 hover:text-foreground">
 						{locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy policy'}
