@@ -6,8 +6,8 @@ import type { ServiceId } from "@/content/service-ids";
 import { useImperativeHandle, useRef, useState } from "react";
 import type { FormEvent, Ref } from "react";
 
-import { CONTACT_LIMITS, topics, validateContact, type Topic } from "@/lib/contact";
-import type { ContactError, ContactField } from "@/lib/contact";
+import { CONTACT_LIMITS, topics, validateContact, type Topic } from "@/lib/contact-fields";
+import type { ContactError, ContactField } from "@/lib/contact-fields";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { useSite } from "@/lib/site-context";
 import { cn } from "@/lib/utils";
