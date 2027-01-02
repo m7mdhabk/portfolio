@@ -1,40 +1,46 @@
-import { projectSlugs } from './site';
+import { aural } from './site';
 import type { Content, Project } from './types';
 
-const ordinals = ['One', 'Two', 'Three'];
-
-const projects: Project[] = projectSlugs.map((slug, i) => ({
-	slug,
-	name: `Project ${ordinals[i] ?? i + 1}`,
-	summary:
-		'A one or two sentence description of what this project does, who it is for and the problem it solves.',
-	tech: ['Technology', 'Technology', 'Technology'],
-	role: 'Your role on this project and the parts you were responsible for.',
-	features: [
-		'A key feature and what it lets people do.',
-		'A second feature worth pointing out.',
-		'A third feature, ideally one that shows technical depth.',
-	],
-	challenge: 'The hardest problem you ran into while building this project.',
-	solution: 'How you solved it, and what you would do differently next time.',
-	demoUrl: null,
-	repoUrl: null,
-	overview:
-		'The background of the project: why it was built, who uses it and what a successful result looks like.',
-	architecture: ['Interface', 'Server', 'Database'],
-	decisions: [
-		{
-			title: 'First technical decision',
-			body: 'What you chose, the alternatives you considered and why this option fitted the project.',
-		},
-		{
-			title: 'Second technical decision',
-			body: 'A second choice that shaped the project, for example how sign-in or data storage works.',
-		},
-	],
-	implementation:
-		'Notes on how the project was built: structure, important modules, testing and how it is deployed.',
-}));
+const projects: Project[] = [
+	{
+		...aural,
+		name: "AUREL | Luxury car marketplace",
+		summary: "A front-end prototype for comparing up to three luxury cars and trying out purchase and rental requests. Built with my team during NTI Creativa’s Web Design program.",
+		tech: [
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"localStorage"
+		],
+		role: "I worked on vehicle listings, detail pages and the side-by-side comparison.",
+		coverAlt: "Aston Martin DB12 gallery, price and engine specifications in AUREL",
+		comparisonAlt: "AUREL compares the DB12, Ferrari Roma and Lamborghini Huracán EVO by price, fuel economy and performance.",
+		features: [
+			"Browse photos and inspect engine and performance data.",
+			"Compare three models and see which leads on each metric.",
+			"Send a demo request as a buyer and review it as the owner."
+		],
+		challenge: "How could we show both sides of a rental request without a backend?",
+		solution: "We kept requests in the browser and linked each one to its buyer and owner. Switching demo accounts reveals the same request from the other side.",
+		overview: "A driver choosing between a lower price and faster acceleration needs more than a gallery. Our comparison view explains which model wins each category so the driver can decide what matters most.",
+		architecture: [
+			"Vehicle catalogue",
+			"JavaScript comparison logic",
+			"Browser storage"
+		],
+		decisions: [
+			{
+				title: "Compare like for like",
+				body: "We compare each value separately. A lower price wins on cost while higher horsepower wins on power."
+			},
+			{
+				title: "Keep the demo local",
+				body: "localStorage preserves selections after a refresh. Other devices cannot see them, and no real payments are processed."
+			}
+		],
+		implementation: "The catalogue supplies vehicle data. The comparison module stores selected IDs and looks up each car when rendering the table. The detail view combines the gallery, price and specifications."
+	},
+];
 
 export const en: Content = {
 	name: 'Mohamed Roshdy',
@@ -50,8 +56,6 @@ export const en: Content = {
 	},
 	ui: {
 		placeholder: 'Placeholder',
-		placeholderNote:
-			'This is placeholder content. It will be replaced with the real project details.',
 		notAdded: 'Not added yet',
 		soon: 'Soon',
 		menu: 'Menu',
@@ -177,7 +181,7 @@ export const en: Content = {
 	},
 	experience: {
 		title: 'Experience & education',
-		intro: 'Paid work and learning are listed separately, so it is clear which is which.',
+		intro: 'My studies and hands-on training in web development.',
 		workGroup: 'Work',
 		learningGroup: 'Learning',
 		kinds: {
@@ -190,47 +194,19 @@ export const en: Content = {
 		},
 		items: [
 			{
-				kind: 'professional',
-				period: 'Year – Year',
-				title: 'Job title',
-				org: 'Company name',
-				body: 'What you were responsible for and what you delivered in this role.',
+				kind: "training",
+				period: "2026 – 2027",
+				title: "Web Design",
+				org: "NTI Creativa",
+				body: "Built AUREL with a team, applying responsive layouts and JavaScript to a car marketplace prototype."
 			},
 			{
-				kind: 'freelance',
-				period: 'Year – Year',
-				title: 'Freelance project',
-				org: 'Client or type of client',
-				body: 'What you built for the client and the result of the work.',
-			},
-			{
-				kind: 'academic',
-				period: 'Year',
-				title: 'Academic project',
-				org: 'Course or institution',
-				body: 'What the project was, your part in it and what you learned.',
-			},
-			{
-				kind: 'training',
-				period: 'Year',
-				title: 'Training program or workshop',
-				org: 'Provider',
-				body: 'The topics covered and the practical work involved.',
-			},
-			{
-				kind: 'education',
-				period: 'Year – Year',
-				title: 'Degree or field of study',
-				org: 'University or school',
-				body: 'Relevant subjects and any notable work.',
-			},
-			{
-				kind: 'certification',
-				period: 'Year',
-				title: 'Certification name',
-				org: 'Issuing organisation',
-				body: 'What the certification covers.',
-			},
+				kind: "education",
+				period: "2024 – 2028 (expected)",
+				title: "Artificial Intelligence · Intelligent Cyber Security",
+				org: "Horus University in Egypt",
+				body: "I study algorithms, database systems and computer networks and use Python for image processing."
+			}
 		],
 	},
 	services: {

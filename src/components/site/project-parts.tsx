@@ -6,7 +6,7 @@ import { useSite } from "@/lib/site-context";
 import { clsx as cn } from "clsx";
 
 import { GithubIcon } from "./icons";
-import { PlaceholderTag, ProjectPreview } from "./visuals";
+
 
 const actionBase =
   "inline-flex h-10 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors duration-200";
@@ -89,14 +89,10 @@ export function ProjectPanel({ project, index }: { project: Project; index: numb
           flipped && "lg:order-last",
         )}
       >
-        <ProjectPreview
-          variant={index}
-          label={`${t.ui.preview}: ${project.name}`}
-          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        <img src={project.cover} alt={project.coverAlt} width={1080} height={608}
+          loading="lazy" decoding="async"
+          className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
-        <span className="absolute start-4 top-4">
-          <PlaceholderTag>{t.ui.placeholder}</PlaceholderTag>
-        </span>
         <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between border-t border-border bg-background/90 px-5 py-3 text-sm backdrop-blur-sm transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0">
           {t.ui.caseStudy}
           <ArrowUpRight className="size-4 text-primary rtl:-scale-x-100" />

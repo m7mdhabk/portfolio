@@ -73,15 +73,13 @@ export function Hero() {
             {t.hero.greeting}
           </p>
           <h1
-            className="rise mt-6 text-4xl leading-[1.08] font-semibold text-balance sm:text-5xl lg:text-6xl"
-            style={{ animationDelay: "80ms" }}
+            className="rise mt-6 text-4xl leading-[1.08] font-semibold text-balance sm:text-5xl lg:text-6xl" data-delay="80"
           >
             {t.hero.headline}{" "}
             <span className="text-primary">{t.hero.headlineAccent}</span>
           </h1>
           <p
-            className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-            style={{ animationDelay: "160ms" }}
+            className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground" data-delay="160"
           >
             {t.hero.intro}
           </p>
@@ -93,8 +91,7 @@ export function Hero() {
             </Link>
           )}
           <div
-            className="rise mt-9 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: "240ms" }}
+            className="rise mt-9 flex flex-wrap items-center gap-3" data-delay="240"
           >
             <Link
               to={locale === 'ar' ? '/ar' : '/'}
@@ -125,11 +122,11 @@ export function Hero() {
               </span>
             )}
           </div>
-          <div className="rise mt-8" style={{ animationDelay: "320ms" }}>
+          <div className="rise mt-8" data-delay="320">
             <SocialLinks />
           </div>
         </div>
-        <div className="rise mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" style={{ animationDelay: "200ms" }}>
+        <div className="rise mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" data-delay="200">
           <ShieldVisual label={t.hero.visualLabel} />
         </div>
       </div>
@@ -212,10 +209,6 @@ export function FeaturedProjects() {
   const { t } = useSite();
   return (
     <Section id="projects" index={3} title={t.projects.title} intro={t.projects.intro}>
-      <p className="mb-12 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-        <PlaceholderTag>{t.ui.placeholder}</PlaceholderTag>
-        {t.ui.placeholderNote}
-      </p>
       <div className="space-y-20 lg:space-y-28">
         {t.projects.items.map((project, i) => (
           <Reveal key={project.slug}>
@@ -240,17 +233,6 @@ export function Experience() {
   const { t } = useSite();
   return (
     <Section id="experience" index={4} title={t.experience.title} intro={t.experience.intro} tinted>
-      <div className="mb-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-        <span className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="size-2.5 rounded-full bg-primary" />
-          {t.experience.workGroup}
-        </span>
-        <span className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="size-2.5 rounded-full border border-muted-foreground" />
-          {t.experience.learningGroup}
-        </span>
-        <PlaceholderTag>{t.ui.placeholder}</PlaceholderTag>
-      </div>
       <ol className="relative border-s border-border-strong">
         {t.experience.items.map((item) => {
           const work = workKinds.includes(item.kind);

@@ -110,11 +110,11 @@ export function Header() {
 					<span
 						aria-hidden="true"
 						className="absolute -bottom-[13px] h-px bg-primary transition-all duration-300 ease-out"
-						style={{
-							left: indicator ? indicator.left + 12 : 0,
-							width: indicator ? indicator.width - 24 : 0,
-							opacity: indicator ? 1 : 0,
-						}}
+						style={indicator ? {
+							left: indicator.left + 12,
+							width: indicator.width - 24,
+							opacity: 1,
+						} : undefined}
 					/>
 				</nav>
 

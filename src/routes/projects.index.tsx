@@ -2,7 +2,7 @@ import { Link, createFileRoute } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
 
 import { ProjectPanel } from '@/components/site/project-parts';
-import { PlaceholderTag, Reveal } from '@/components/site/visuals';
+import { Reveal } from '@/components/site/visuals';
 import { useSite } from '@/lib/site-context';
 
 const title = 'Projects — Mohamed Roshdy';
@@ -11,12 +11,10 @@ const description =
 
 export const Route = createFileRoute('/projects/')({
 	head: () => ({
+		links: [{ rel: 'canonical', href: 'https://www.mhmdroshdy.tech/projects' }],
 		meta: [
 			{ title },
-			{
-				name: 'robots',
-				content: 'noindex, follow',
-			},
+			{ property: 'og:url', content: 'https://www.mhmdroshdy.tech/projects' },
 			{ name: 'description', content: description },
 			{ property: 'og:title', content: title },
 			{ property: 'og:description', content: description },
@@ -42,10 +40,6 @@ function ProjectsPage() {
 			</h1>
 			<p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
 				{t.projects.pageIntro}
-			</p>
-			<p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-				<PlaceholderTag>{t.ui.placeholder}</PlaceholderTag>
-				{t.ui.placeholderNote}
 			</p>
 			<div className="mt-16 space-y-20 border-t border-border pt-16 lg:space-y-28">
 				{t.projects.items.map((project, i) => (
