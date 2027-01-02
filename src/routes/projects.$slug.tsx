@@ -1,10 +1,10 @@
 import type { ErrorComponentProps } from '@tanstack/react-router';
-import { Link, createFileRoute, notFound } from '@tanstack/react-router';
+import { Link, createFileRoute, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { ExternalAction, TechList } from '@/components/site/project-parts';
-import { PlaceholderTag, ProjectPreview, Reveal } from '@/components/site/visuals';
+import { Reveal } from '@/components/site/visuals';
 import { en } from '@/content/en';
 import type { ProjectSlug } from '@/content/site';
 import { projectSlugs } from '@/content/site';
@@ -16,9 +16,12 @@ function isProjectSlug(value: string): value is ProjectSlug {
 
 export const Route = createFileRoute('/projects/$slug')({
 	loader: ({ params }) => {
+		if (params.slug === 'project-one') throw redirect({ to: '/projects/$slug', params: { slug: 'aural' }, statusCode: 301 });
+		if (params.slug === 'project-two' || params.slug === 'project-three') throw redirect({ to: '/projects', statusCode: 302 });
 		if (!isProjectSlug(params.slug)) throw notFound();
 		const project = en.projects.items.find((item) => item.slug === params.slug);
-		return { name: project?.name ?? 'Project' };
+		if (!project) throw notFound();
+		return { name: project.name, summary: project.summary, slug: project.slug, cover: project.cover };
 	},
 	head: ({ loaderData }) => {
 		if (!loaderData) {
@@ -27,14 +30,14 @@ export const Route = createFileRoute('/projects/$slug')({
 			};
 		}
 		const title = `${loaderData.name} — Case study | Mohamed Roshdy`;
-		const description = `Case study for ${loaderData.name}: overview, role, architecture, technical decisions and implementation details.`;
+		const description = loaderData.summary;
+		const url = 'https://www.mhmdroshdy.tech/projects/' + loaderData.slug;
 		return {
+			links: [{ rel: 'canonical', href: url }],
 			meta: [
 				{ title },
-				{
-					name: 'robots',
-					content: 'noindex, follow',
-				},
+				{ property: 'og:url', content: url },
+				{ property: 'og:image', content: 'https://www.mhmdroshdy.tech' + loaderData.cover },
 				{ name: 'description', content: description },
 				{ property: 'og:title', content: title },
 				{ property: 'og:description', content: description },
@@ -114,7 +117,6 @@ function CaseStudyPage() {
 				<div className="lg:col-span-8">
 					<p className="label-mono flex flex-wrap items-center gap-3 text-primary">
 						{c.label} / {String(index + 1).padStart(2, '0')}
-						<PlaceholderTag>{t.ui.placeholder}</PlaceholderTag>
 					</p>
 					<h1 className="mt-4 text-4xl font-semibold text-balance sm:text-5xl lg:text-6xl">
 						{project.name}
@@ -138,10 +140,7 @@ function CaseStudyPage() {
 			</header>
 
 			<div className="mt-12 overflow-hidden rounded-lg border border-border shadow-panel">
-				<ProjectPreview
-					variant={index}
-					label={`${t.ui.preview}: ${project.name}`}
-				/>
+				<img src={project.cover} alt={project.coverAlt} width={1080} height={608} className="h-auto w-full" />
 			</div>
 
 			<dl className="mt-10 grid gap-8 sm:grid-cols-2">
@@ -178,23 +177,10 @@ function CaseStudyPage() {
 				</Block>
 
 				<Block title={c.screenshots}>
-					<ul className="grid gap-5 sm:grid-cols-2">
-						{[1, 2].map((n) => (
-							<li key={n}>
-								<figure>
-									<div className="overflow-hidden rounded-lg border border-border">
-										<ProjectPreview
-											variant={index + n}
-											label={`${c.screenshot} ${n}: ${project.name}`}
-										/>
-									</div>
-									<figcaption className="label-mono mt-3 text-muted-foreground">
-										{c.screenshot} {String(n).padStart(2, '0')}
-									</figcaption>
-								</figure>
-							</li>
-						))}
-					</ul>
+					<figure>
+						<img src={project.comparison} alt={project.comparisonAlt} width={1080} height={608}
+							loading="lazy" decoding="async" className="h-auto w-full rounded-lg border border-border" />
+					</figure>
 				</Block>
 
 				<Block title={c.architecture}>
@@ -252,7 +238,7 @@ function CaseStudyPage() {
 				</Block>
 			</div>
 
-			<Link
+			{items.length > 1 && (<Link
 				to="/projects/$slug"
 				params={{ slug: next.slug }}
 				className="group mt-4 flex items-center justify-between gap-6 border-y border-border py-10 transition-colors duration-300 hover:border-primary">
@@ -263,7 +249,7 @@ function CaseStudyPage() {
 					</span>
 				</span>
 				<ArrowRight className="size-6 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
-			</Link>
+			</Link>)}
 		</article>
 	);
 }

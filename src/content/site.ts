@@ -8,8 +8,16 @@ export const site = {
 	cvUrl: null as string | null,
 };
 
-export const projectSlugs = ['project-one', 'project-two', 'project-three'] as const;
+export const projectSlugs = ['aural'] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
+
+export const aural = {
+	slug: projectSlugs[0],
+	demoUrl: 'https://aurel-six-indol.vercel.app/',
+	repoUrl: 'https://github.com/m7mdhabk/Aural',
+	cover: '/projects/aural-details.webp',
+	comparison: '/projects/aural-compare.webp',
+} as const;
 
 export const sectionIds = [
 	'about',

@@ -3,6 +3,10 @@ import type { ProjectSlug, SectionId, TimelineKind } from "./site";
 
 export interface Project {
   slug: ProjectSlug;
+  cover: string;
+  coverAlt: string;
+  comparison: string;
+  comparisonAlt: string;
   name: string;
   summary: string;
   tech: string[];
@@ -24,7 +28,7 @@ export interface Content {
   nav: Record<SectionId, string>;
   ui: {
     placeholder: string;
-    placeholderNote: string;
+
     notAdded: string;
     soon: string;
     menu: string;
